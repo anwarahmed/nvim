@@ -135,7 +135,7 @@ Known gap: the derived specs deliberately carry no `opts`, and `apply_theme` onl
 
 Only a theme installed *after* Neovim started is still a problem — lazy.nvim resolves plugins at startup — and that case warns with the plugin name and resolves on restart.
 
-`omarchy/auto-theme.lua` applies the theme on `VimEnter`/`ColorScheme`, re-applies transparency (`omarchy/transparency.lua`) and the alpha-nvim dashboard colors, and exposes `:OmarchyReloadTheme`. When no colorscheme in the spec applies, it warns with the theme name and the missing plugin — **do not make that path silent again**; it hid this exact bug behind an unchanged-looking editor. It reads the symlinked module as a lazy.nvim-style spec list and calls `spec.opts.colorscheme` — which may be a string *or* a function, since Omarchy themes sometimes drive an existing colorscheme engine with a remapped palette rather than shipping their own plugin.
+`omarchy/auto-theme.lua` applies the theme on `VimEnter`/`ColorScheme`, re-applies transparency (`omarchy/transparency.lua`) and the alpha-nvim dashboard colors, refreshes lualine (its `ColorScheme` autocmd is suppressed by the `eventignore` around the switch), and exposes `:OmarchyReloadTheme`. When no colorscheme in the spec applies, it warns with the theme name and the missing plugin — **do not make that path silent again**; it hid this exact bug behind an unchanged-looking editor. It reads the symlinked module as a lazy.nvim-style spec list and calls `spec.opts.colorscheme` — which may be a string *or* a function, since Omarchy themes sometimes drive an existing colorscheme engine with a remapped palette rather than shipping their own plugin.
 
 Live theme switching is **pushed in from outside**, not detected from inside. `hooks/reload-neovim` is installed as an Omarchy `theme-set` hook and calls `:OmarchyReloadTheme` over each running instance's RPC socket:
 
@@ -163,7 +163,7 @@ nvim --headless -c 'autocmd VimEnter * ++nested lua vim.defer_fn(function()
 - Anything that differs per machine goes behind `is_omarchy()` in a spec that returns `{}` on the other platform. Never fork the config into a platform branch again.
 - Existing files carry explanatory comments about *why* a non-obvious approach was chosen. Match that — the config is read months later by its own author.
 - Leader is `<space>`. Per-plugin keymaps are defined inside that plugin's spec (`keys`, `init`, or `config`), not centrally; only general-purpose maps live in `lua/anwar/core/keymaps.lua`.
-- Formatting is conform.nvim with format-on-save; linting is nvim-lint on `BufEnter`/`BufWritePost`/`InsertLeave`. Adding a language means editing `formatters_by_ft` in `plugins/formatting.lua` and/or `linters_by_ft` in `plugins/linting.lua`, and ensuring the external formatter/linter binary is installed.
+- Formatting is conform.nvim with format-on-save; linting comes from language servers (`eslint` for JS/TS), so nvim-lint is parked in `plugins/archive/linting.lua`. Adding a formatter means editing `formatters_by_ft` in `plugins/formatting.lua` and ensuring the binary is installed. For a linter with no language server, move `linting.lua` back up and edit its `linters_by_ft` — but do not restore `eslint_d` alongside the `eslint` server, which reports everything twice.
 
 ## Loose ends in the working tree
 

@@ -52,7 +52,7 @@ return {
     -- configure lualine with modified theme
     lualine.setup({
       options = {
-        theme = "onedark", -- my_lualine_theme,
+        theme = "auto", -- follow the colorscheme: onedark on macOS, the system theme on Omarchy
 
         -- custom separators
         component_separators = "│", -- previously used "╱", -- default is { left = "", right = "" },

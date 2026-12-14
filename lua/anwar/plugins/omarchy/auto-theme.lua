@@ -40,6 +40,9 @@ end
 
 -- Apply transparency settings
 local function apply_transparency()
+  -- The module does its work when loaded, and require() caches: without clearing
+  -- it, only the first theme of a session would be made transparent.
+  package.loaded["anwar.plugins.omarchy.transparency"] = nil
   local ok = pcall(require, "anwar.plugins.omarchy.transparency")
   if not ok then
     vim.notify("[Omarchy] Failed to load transparency settings", vim.log.levels.WARN)
@@ -132,6 +135,10 @@ local function apply_theme()
 
   -- Re-enable events and redraw
   vim.o.eventignore = eventignore_old
+
+  -- lualine recolors itself on ColorScheme, which was ignored above. Run only its
+  -- handler; pcall because the group does not exist until lualine has loaded.
+  pcall(vim.api.nvim_exec_autocmds, "ColorScheme", { group = "lualine" })
   vim.cmd('redraw')
 
   -- all-themes.lua derives its plugin list from the installed themes, so this
