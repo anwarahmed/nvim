@@ -26,7 +26,9 @@ return {
     })
 
     mason_lspconfig.setup({
-      automatic_installation = false,
+      -- Installed servers are enabled automatically. Keep csharp_ls off even on
+      -- machines that still have it, or it runs alongside omnisharp.
+      automatic_enable = { exclude = { "csharp_ls" } },
 
       -- list of servers for mason to install
       ensure_installed = {
@@ -47,7 +49,6 @@ return {
         -- "csharpier", -- c# formatter
         "prettier", -- prettier formatter
         "stylua",   -- lua formatter
-        "eslint_d", -- js linter
       },
     })
   end,
