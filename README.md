@@ -1,4 +1,4 @@
-# neovim 0.12\*
+# neovim 0.13\*
 
 https://neovim.io/
 

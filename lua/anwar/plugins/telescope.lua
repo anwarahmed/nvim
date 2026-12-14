@@ -1,6 +1,7 @@
 return {
   "nvim-telescope/telescope.nvim",
-  branch = "0.1.x",
+  -- Follow master: the 0.1.x branch stopped in 2024 and its LSP pickers (gd, gR,
+  -- gi, gt) crash on Neovim 0.13, which requires a position encoding.
   dependencies = {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },

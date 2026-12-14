@@ -31,6 +31,15 @@ return {
       "c",
     })
 
+    -- The main branch only installs parsers; highlighting has to be started per
+    -- buffer. pcall because most filetypes (dashboards, pickers) have no parser.
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("UserTreesitterStart", { clear = true }),
+      callback = function(ev)
+        pcall(vim.treesitter.start, ev.buf)
+      end,
+    })
+
     require("nvim-ts-autotag").setup()
   end,
 }
