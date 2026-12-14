@@ -32,7 +32,6 @@ brew install ripgrep
 brew install luarocks
 brew install wget
 brew install lazygit
-brew install television
 brew install yazi
 brew install coreutils # provides grealpath, used by yazi.nvim to copy relative paths
 brew install tree-sitter
@@ -53,7 +52,6 @@ sudo pacman -S ripgrep
 sudo pacman -S luarocks
 sudo pacman -S wget
 sudo pacman -S lazygit
-sudo pacman -S television
 sudo pacman -S yazi
 sudo pacman -S tree-sitter
 ```
