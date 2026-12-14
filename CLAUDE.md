@@ -41,7 +41,7 @@ A personal Neovim 0.13 configuration that lives at `~/.config/nvim` — the repo
 
 **One branch serves every machine.** The author runs a mix of Omarchy (Arch) and macOS boxes, so the config detects the platform at runtime rather than keeping a branch per platform — see **Platform detection** below. Do not reintroduce a platform branch; put the difference behind `is_omarchy()` instead.
 
-See `README.md` for the external tool prerequisites (ripgrep, fd, tree-sitter-cli, lazygit, television, luarocks).
+See `README.md` for the external tool prerequisites (ripgrep, fd, tree-sitter-cli, lazygit, yazi, luarocks).
 
 ## Verifying changes
 
