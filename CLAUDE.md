@@ -37,7 +37,7 @@ That is the opposite of `hooks/reload-neovim`, which *is* Omarchy-only — it is
 
 ## What this is
 
-A personal Neovim 0.12 configuration that lives at `~/.config/nvim` — the repo root *is* the runtime config directory, so every edit takes effect on the next `nvim` launch. There is no build step, no test suite, and no CI. "Testing a change" means starting Neovim and seeing whether it errors.
+A personal Neovim 0.13 configuration that lives at `~/.config/nvim` — the repo root *is* the runtime config directory, so every edit takes effect on the next `nvim` launch. There is no build step, no test suite, and no CI. "Testing a change" means starting Neovim and seeing whether it errors.
 
 **One branch serves every machine.** The author runs a mix of Omarchy (Arch) and macOS boxes, so the config detects the platform at runtime rather than keeping a branch per platform — see **Platform detection** below. Do not reintroduce a platform branch; put the difference behind `is_omarchy()` instead.
 
@@ -61,7 +61,7 @@ nvim --headless -c 'lua print(vim.inspect(vim.api.nvim_get_hl(0, {name="Normal"}
 
 Startup is slow (plugins install/update on first run), so give headless invocations a generous timeout.
 
-Lua is formatted with stylua, configured by `lua/anwar/.stylua.toml` (2-space indent). stylua is not currently installed on this machine; match surrounding style by hand.
+Lua is formatted with stylua, configured by `lua/anwar/.stylua.toml` (2-space indent). Mason installs it (`~/.local/share/nvim/mason/bin/stylua`, not on the shell `PATH`). mason-lspconfig also starts it as a language server, which needs a version that supports `--lsp`: 2.0.2 does not, so if opening a Lua file reports `Client stylua quit with exit code 2`, run `:MasonInstall stylua`.
 
 ## Architecture
 
